@@ -1,0 +1,12 @@
+[project]
+name = "mcp-server"
+version = "0.0.0"
+requires-python = ">=3.12"
+description = "Inbound MCP server — exposes runner as an MCP endpoint"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/mcp_server"]

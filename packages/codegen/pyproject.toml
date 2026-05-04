@@ -1,0 +1,12 @@
+[project]
+name = "codegen"
+version = "0.0.0"
+requires-python = ">=3.12"
+description = "IR to Python project code generator"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/codegen"]

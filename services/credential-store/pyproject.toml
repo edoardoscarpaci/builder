@@ -1,0 +1,16 @@
+[project]
+name = "credential-store"
+version = "0.0.0"
+requires-python = ">=3.12"
+description = "Credential store service — Vault-backed credential management"
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.30",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/credential_store"]

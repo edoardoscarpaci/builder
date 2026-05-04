@@ -1,0 +1,3 @@
+- [Project: builder monorepo](project_builder_monorepo.md) — Phase 0 foundations complete; uv workspace, 26 packages, 8 services, CI, ADR
+- [Feedback: uv sync needs --all-packages](feedback_uv_sync.md) — uv sync alone doesn't install workspace members; must use --all-packages
+- [Feedback: pytest importlib mode](feedback_pytest_importlib.md) — monorepo with same-named test files needs --import-mode=importlib

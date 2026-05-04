@@ -1,0 +1,47 @@
+# Python bytecode — never useful in version control
+__pycache__/
+*.pyc
+*.pyo
+
+# Virtual environments — created locally by uv
+.venv/
+
+# Package build artifacts
+*.egg-info/
+dist/
+build/
+
+# uv internal cache — local only
+.uv/
+
+# Type-checker caches — regenerated on every run
+.mypy_cache/
+.ruff_cache/
+
+# Pytest cache — regenerated on every run
+.pytest_cache/
+
+# Coverage reports
+.coverage
+htmlcov/
+
+# Editor / IDE — contributor-specific, not project-wide
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS artifacts
+.DS_Store
+Thumbs.db
+
+# Environment files — contain secrets, never commit
+.env
+.env.local
+
+# Docker compose override — local dev tweaks, not shared
+docker-compose.override.yml
+
+# Compiled C extensions
+*.so
+*.pyd

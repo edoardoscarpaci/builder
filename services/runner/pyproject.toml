@@ -1,0 +1,16 @@
+[project]
+name = "runner-svc"
+version = "0.0.0"
+requires-python = ">=3.12"
+description = "Runner service — agent execution with OpenAI-compat, A2A, MCP APIs"
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.30",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/runner_svc"]

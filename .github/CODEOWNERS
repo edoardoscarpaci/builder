@@ -1,0 +1,7 @@
+# CODEOWNERS — every file in the repository requires review from @builder-core.
+# As the team grows, add more specific owners per path below this line.
+# Format:  <pattern>  <@owner or @team>
+#
+# Docs: https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners
+
+* @builder-core

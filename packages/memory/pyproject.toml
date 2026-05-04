@@ -1,0 +1,12 @@
+[project]
+name = "memory"
+version = "0.0.0"
+requires-python = ">=3.12"
+description = "Vector, KV, and episodic memory stores"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/memory"]

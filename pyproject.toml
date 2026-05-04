@@ -1,0 +1,100 @@
+[project]
+name = "builder-monorepo"
+version = "0.0.0"
+requires-python = ">=3.12"
+
+[tool.uv.workspace]
+members = [
+    "packages/*",
+    "services/*",
+    "tools/*",
+]
+
+[tool.uv]
+dev-dependencies = [
+    "ruff>=0.6",
+    "pytest>=8",
+    "pytest-asyncio>=0.24",
+    "testcontainers>=4",
+    "mypy>=1.11",
+    "pre-commit>=3.7",
+    "providify==1.0.0a0",
+]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+# importlib mode avoids test module naming collisions in monorepos where
+# multiple packages each have a tests/test_smoke.py with the same basename.
+# Without this, pytest uses sys.path-based import and the first test_smoke
+# "wins" — all subsequent ones fail with "import file mismatch".
+addopts = "--import-mode=importlib"
+markers = [
+    "integration: integration tests using testcontainers (run with -m integration)",
+    "golden: codegen golden-file tests",
+    "slow: tests that may take >5s",
+    "e2e: end-to-end tests",
+]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "N", "UP", "B", "ASYNC", "S", "C4", "PIE", "RET", "SIM", "TID", "TCH"]
+ignore = ["E501"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S101", "PLR2004"]
+"*/tests/*" = ["S101", "PLR2004"]
+
+[tool.mypy]
+python_version = "3.12"
+disallow_untyped_defs = true
+warn_unused_ignores = true
+warn_redundant_casts = true
+no_implicit_reexport = true
+namespace_packages = true
+explicit_package_bases = true
+# src/ layout: tell mypy where to find source roots so it resolves packages
+# correctly without double-discovery (once from .venv install, once from src/).
+# Each entry corresponds to a workspace member's src/ directory.
+mypy_path = [
+    "packages/a2a/src",
+    "packages/audit/src",
+    "packages/auth/src",
+    "packages/authz/src",
+    "packages/budget/src",
+    "packages/codegen/src",
+    "packages/compiler/src",
+    "packages/core_types/src",
+    "packages/credentials/src",
+    "packages/dataset/src",
+    "packages/guardrails/src",
+    "packages/hitl/src",
+    "packages/kms/src",
+    "packages/llm_gateway/src",
+    "packages/mcp_client/src",
+    "packages/mcp_server/src",
+    "packages/memory/src",
+    "packages/messaging/src",
+    "packages/object_storage/src",
+    "packages/observability/src",
+    "packages/openai_compat/src",
+    "packages/persistence/src",
+    "packages/providify_extensions/src",
+    "packages/runner_core/src",
+    "packages/secrets_store/src",
+    "packages/settings/src",
+    "services/studio-api/src",
+    "services/compiler/src",
+    "services/codegen/src",
+    "services/runner/src",
+    "services/credential-store/src",
+    "services/registry/src",
+    "services/hitl-gateway/src",
+    "services/telemetry-collector/src",
+]
+
+[[tool.mypy.overrides]]
+module = ["core_types.*", "providify_extensions.*", "authz.*"]
+strict = true
